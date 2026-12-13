@@ -48,7 +48,6 @@ in
 
   networking = {
     hostName = "schimen-desktop-nixos"; # Define your hostname.
-    wireless.enable = false;  # no wireless on my desktop :(
 
     # The global useDHCP flag is deprecated, therefore explicitly set to false here.         
     # Per-interface useDHCP will be mandatory in the future, so this generated config        
@@ -152,6 +151,7 @@ in
     allowUnfree = true;
     permittedInsecurePackages = [
       "electron-25.9.0"
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
     ];
   };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
