@@ -1,4 +1,7 @@
 pkgs: unstable: 
+let
+  vivadoDocker = (pkgs.callPackage ./vivado-docker/default.nix {});
+in
 with pkgs; [
   # Python
   (python3.withPackages(ps: with ps; [
@@ -31,11 +34,13 @@ with pkgs; [
 
   # Tools
   arp-scan
+  claude-code
   direnv
   ffmpeg
   graphviz
   heroku
   jre8
+  librsvg
   net-tools
   opencode
   p7zip
@@ -43,11 +48,11 @@ with pkgs; [
   plantuml
   postgresql
   socat
+  unstable.vscode-fhs
   vim
-  vscode-fhs
+  wireshark
   xhost
   zerotierone
-  wireshark
 
   # Embedded
   arduino
@@ -69,4 +74,11 @@ with pkgs; [
   opencv
   readline
   spdlog
+
+  # FPGA
+  ghdl
+  gtkwave
+  nvc
+  verilator
+  vivadoDocker
 ]

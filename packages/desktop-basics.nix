@@ -5,6 +5,11 @@ pkgs: with pkgs; [
   # Office
   corefonts
   libreoffice
+  hunspell
+  hunspellDicts.en-us
+  hyphenDicts.en-us
+  hunspellDicts.nb-no
+  hyphenDicts.nb-no
 
   # Media
   easyeffects

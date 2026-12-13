@@ -22,8 +22,6 @@ in
     };
     plymouth.enable = true;
     consoleLogLevel = 3;
-    initrd.verbose = false;
-    initrd.systemd.enable = true;
     kernelParams = [
       "quiet"
       "splash"
@@ -149,7 +147,8 @@ in
   nixpkgs.config = {
     allowUnfree = true;
     permittedInsecurePackages = [
-      "googleearth-pro-7.3.7.1155"
+     "googleearth-pro-7.3.7.1155"
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
     ];
   };
 }
