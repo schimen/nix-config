@@ -10,6 +10,7 @@ in
   imports =
     [ <home-manager/nixos>
       ./home/simen.nix
+      ./ip-address-shenanigans.nix
     ];
 
   users.users.simen.openssh.authorizedKeys.keys = [
@@ -41,7 +42,18 @@ in
 
   services = {
     # Enable mDNS
-    avahi.enable = true;
+    avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+
+      settings.publish = {
+        publish-addresses = true;
+        publish-workstation = true;
+      };
+    };
+
+    getty.autologinUser = "simen";
 
     # Access over RDP
     xserver.enable = true;
@@ -88,6 +100,9 @@ in
     hibernate.enable = false;
     hybrid-sleep.enable = false;
   };
+  systemd.tmpfiles.rules = [
+    "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware"
+  ];
 
   # Enable docker
   virtualisation = {
@@ -107,15 +122,15 @@ in
   hardware.graphics.enable = true;
   hardware.nvidia = {
     modesetting.enable = true;
-    powerManagement.enable = false;
-    open = false;
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
+    branch = "legacy_470";
   };
 
-  environment.systemPackages = basicPackages ++ desktopBasics ++ developmentPackages;
+  environment.systemPackages = basicPackages ++ desktopBasics ++ developmentPackages ++ [ pkgs.OVMF.fd];
   nixpkgs.config = {
     allowUnfree = true;
     nvidia.acceptLicense = true;
+    problems.handlers = {
+      "gtk+".broken = "warn";
+    };
   };
 }
