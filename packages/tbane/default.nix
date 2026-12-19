@@ -21,4 +21,12 @@ stdenv.mkDerivation rec {
     wrapProgram $out/bin/tbane \
       --prefix PATH : ${lib.makeBinPath [ coreutils gawk sshuttle ]}
   '';
+
+  meta = {
+    description = "Tunnel to NTNU campus network using sshuttle";
+    homepage = "https://github.com/CameronLP/t-bane";
+    license = lib.licenses.gpl3Plus;
+    mainProgram = "tbane";
+    platforms = lib.platforms.unix;
+  };
 }

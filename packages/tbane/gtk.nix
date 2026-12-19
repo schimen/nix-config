@@ -34,7 +34,13 @@ stdenv.mkDerivation rec {
     gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ tbane procps ]})
   '';
 
-  meta.platforms = lib.intersectLists gtk4.meta.platforms
-    (lib.intersectLists libadwaita.meta.platforms polkit.meta.platforms);
+  meta = {
+    description = "GUI for tbane";
+    homepage = "https://github.com/CameronLP/t-bane";
+    license = lib.licenses.gpl3Plus;
+    mainProgram = "tbane-gtk";
+    platforms = lib.intersectLists gtk4.meta.platforms
+      (lib.intersectLists libadwaita.meta.platforms polkit.meta.platforms);
+  };
 }
 
