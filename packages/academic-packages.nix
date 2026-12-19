@@ -1,11 +1,12 @@
 pkgs: unstable:
 let
   tbane = (pkgs.callPackage ./tbane/default.nix {});
+  tbane-gtk = (pkgs.callPackage ./tbane/gtk.nix { inherit tbane; });
 in
   with pkgs; [
     # Networking
     geteduroam
-    tbane
+    tbane-gtk
 
     # Writing
     tex-fmt
